@@ -1,7 +1,7 @@
 from inventario import obtener_inventario
 from pdf import generar_pdf
 from recursos import obtener_hosts, obtener_recursos
-
+from correo import enviar_reporte
 
 def convertir_porcentaje(valor):
     if valor in (None, ""):
@@ -69,7 +69,12 @@ def main():
         print("No se encontraron servidores con información disponible.")
         return
 
-    generar_pdf(servidores)
+    ruta_pdf = generar_pdf(servidores)
+    print(f"Reporte creado: {ruta_pdf}")
+
+    enviar_reporte(ruta_pdf)
+
+    print("Reporte enviado correctamente.")
 
 
 if __name__ == "__main__":

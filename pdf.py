@@ -452,3 +452,4 @@ def generar_pdf(servidores):
     )
 
     print(f"PDF generado correctamente: {ruta_salida}")
+    return ruta_salida

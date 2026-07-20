@@ -1,0 +1,35 @@
+import os
+import smtplib
+from email.message import EmailMessage
+from dotenv import load_dotenv
+
+load_dotenv()
+
+GMAIL_USER = os.getenv("juanrivasescobar87@gmail.com")
+GMAIL_APP_PASSWORD = os.getenv("wwoyanuohchsbans")
+CORREO_DESTINO = os.getenv("juanrivasescobar87@gmail.com")
+
+ enviar_correo_prueba():
+    mensaje = EmailMessage()
+
+    mensaje["Subject"] = "Prueba Zabbix Report"
+    mensaje["From"] = GMAIL_USER
+    mensaje["To"] = CORREO_DESTINO
+
+    mensaje.set_content(
+        """Hola,
+
+Este es un correo de prueba enviado desde tu proyecto Zabbix Report en Kali Linux.
+
+Si recibes este correo, la configuración de Gmail es correcta.
+
+Saludos.
+"""
+    )
+
+    with smtplib.SMTP("smtp.gmail.com", 587) as servidor:
+        servidor.starttls()
+        servidor.login(GMAIL_USER, GMAIL_APP_PASSWORD)
+        servidor.send_message(mensaje)
+
+    print("✅ Correo enviado correctamente.")
