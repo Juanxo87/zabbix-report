@@ -1,0 +1,21 @@
+# Credenciales
+.env
+
+# Entorno virtual
+venv/
+.venv/
+
+# Reportes generados
+output/*.pdf
+
+# Registros
+logs/*.log
+
+# Archivos temporales de Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Archivos del sistema
+.DS_Store
+Thumbs.db
